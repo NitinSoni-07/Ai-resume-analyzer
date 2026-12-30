@@ -21,7 +21,6 @@ MONGODB_DB_NAME = st.secrets.get(
     os.getenv("MONGODB_DB_NAME", "resume_analyzer")
 )
 
-
 def get_db_client():
     """Create and return a MongoDB client with connection pooling via Streamlit cache."""
     try:

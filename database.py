@@ -11,8 +11,15 @@ import streamlit as st
 
 load_dotenv()
 
-MONGODB_URI = os.getenv("MONGODB_URI", "mongodb://localhost:27017/")
-MONGODB_DB_NAME = os.getenv("MONGODB_DB_NAME", "resume_analyzer")
+MONGODB_URI = st.secrets.get(
+    "MONGODB_URI",
+    os.getenv("MONGODB_URI", "mongodb://localhost:27017/")
+)
+
+MONGODB_DB_NAME = st.secrets.get(
+    "MONGODB_DB_NAME",
+    os.getenv("MONGODB_DB_NAME", "resume_analyzer")
+)
 
 
 def get_db_client():

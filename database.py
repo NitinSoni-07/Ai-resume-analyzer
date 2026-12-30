@@ -125,6 +125,7 @@ def delete_analysis(doc_id: str) -> bool:
     if db is None:
         return False
 
+    
     collection = db["resumes"]
     try:
         result = collection.delete_one({"_id": ObjectId(doc_id)})
